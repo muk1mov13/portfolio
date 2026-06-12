@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f4ee;
+  --surface: #ffffff;
+  --surface-2: #eceae2;
+  --line: #d9d5c9;
+  --ink: #15181f;
+  --muted: #5b6373;
+  --accent: #0e9486;
+  --accent-soft: #d6efeb;
+  --sand: #b98a2e;
+}
+
+.dark {
+  --bg: #0b0e14;
+  --surface: #12161f;
+  --surface-2: #1a2030;
+  --line: #232a3a;
+  --ink: #e7eaf1;
+  --muted: #8a93a5;
+  --accent: #36c3b4;
+  --accent-soft: #11302e;
+  --sand: #e4c580;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sand: var(--sand);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Firefox scrollbar — mavzu ranglariga mos */
+  scrollbar-color: var(--line) var(--bg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Klaviatura foydalanuvchilari uchun bir xil, aniq fokus halqasi */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* WebKit scrollbar — mavzuga mos, ingichka */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Skeleton kartalar uchun yumshoq shimmer (animate-pulse o'rniga) */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 40%,
+    color-mix(in oklab, var(--ink) 5%, transparent) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* BotDemo xabarlari paydo bo'lishi — imzo elementning mayda, ammo sezilarli sayqali */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.message-in {
+  animation: message-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Seksiyalar orqasidagi sekin "nafas oluvchi" nurlar — sahifaga atmosfera beradi.
+   Faqat opacity animatsiyalanadi: transform'ga tegmaymiz (translate'lar buzilmasin,
+   scale kengayib gorizontal scroll chiqarmasin). */
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.glow-breathe {
+  animation: glow-breathe 20s ease-in-out infinite;
+}
+
+/* Tech-stack orbitasi: halqa aylanadi, chiplar teskari aylanib tik qoladi */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring {
+  animation: orbit-spin var(--orbit-duration, 60s) linear infinite;
+}
+
+.orbit-ring-reverse {
+  animation-direction: reverse;
+}
+
+.orbit-chip {
+  animation: orbit-spin var(--orbit-duration, 60s) linear infinite reverse;
+}
+
+.orbit-chip-reverse {
+  animation-direction: normal;
+}
+
+.orbit-pause:hover .orbit-ring,
+.orbit-pause:hover .orbit-chip {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .shimmer {
+    animation: none;
+    background-image: none;
+  }
+  .message-in {
+    animation: none;
+  }
+  .glow-breathe {
+    animation: none;
+    opacity: 0.5;
+  }
+  .orbit-ring,
+  .orbit-chip {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.DS_Store
+src/template
+src/assets/profile.JPG
+
+.vercel

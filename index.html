@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ilhom — AI bots & automation developer</title>
+    <meta
+      name="description"
+      content="I build AI-powered Telegram bots, RAG chatbots, automation pipelines, and full-stack web & Flutter apps. Available for freelance projects."
+    />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0e14" />
+
+    <!-- Open Graph / social preview. Build sets absolute URLs when VITE_SITE_URL is set. -->
+    <!-- SITE_URL -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ilhom — AI bots & automation developer" />
+    <meta
+      property="og:description"
+      content="AI-powered Telegram bots, RAG chatbots, automation pipelines, and full-stack web & Flutter apps — from idea to deployment."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Ilhom" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ilhom — AI bots & automation developer" />
+    <meta
+      name="twitter:description"
+      content="AI-powered Telegram bots, RAG chatbots, automation pipelines, and full-stack web & Flutter apps — from idea to deployment."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'light' || (!saved && !prefersDark)) {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
